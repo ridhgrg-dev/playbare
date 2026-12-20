@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlayBare — Pure Cinema for Android TV &amp; Fire TV</title>
+  <meta name="description" content="Download PlayBare for Android TV, Google TV, and Fire TV. Bare minimum setup. Pure cinema." />
+  <style>
+    :root {
+      --bg: #07080d;
+      --surface: #10121a;
+      --surface-elevated: #171b27;
+      --hairline: rgba(255, 255, 255, 0.10);
+      --coral: #ff3358;
+      --amber: #ff7849;
+      --champagne: #f5d6a7;
+      --text: #f8fafc;
+      --muted: #a3b0c5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(255, 51, 88, 0.16), transparent 60%),
+        radial-gradient(700px 420px at 15% 15%, rgba(255, 120, 73, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .brand span { color: var(--coral); }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coral), var(--amber), var(--champagne));
+      padding: 2.5px;
+      display: grid;
+      place-items: center;
+    }
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--champagne);
+      background: rgba(245, 214, 167, 0.10);
+      border: 1px solid rgba(245, 214, 167, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .hero {
+      max-width: 720px;
+      margin-bottom: 56px;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      margin-bottom: 20px;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--coral), var(--amber), var(--champagne));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 34px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(255, 51, 88, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--hairline);
+    }
+    .meta-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .install {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .install h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      font-size: 14.5px;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+    .step-num {
+      color: var(--champagne);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    code {
+      background: var(--surface-elevated);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      border: 1px solid var(--hairline);
+    }
+    footer {
+      margin-top: 56px;
+      font-size: 13px;
+      color: rgba(163, 176, 197, 0.65);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><div class="logo-inner">P</div></div>
+        Play<span>Bare</span>
+      </div>
+      <div class="badge">Android TV &amp; Fire TV</div>
+    </header>
+
+    <section class="hero">
+      <h1>Bare minimum setup.<br /><em>Pure cinema.</em></h1>
+      <p class="subtitle">
+        A fast, modern streaming experience built from the ground up for living-room TVs — with a borderless player, 1-click Skip Intro, visual Up Next, and 30-second QR phone setup.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/ridhgrg-dev/playbare/releases/latest/download/playbare-tv.apk">
+          Download PlayBare APK
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/ridhgrg-dev/playbare/releases">
+          View Releases
+        </a>
+      </div>
+      <p class="meta-note">Android 5.0+ · Android TV · Google TV · Amazon Fire TV · Built-in OTA updates</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Cinema Spotlight UI</h3>
+        <p>Curated artwork framing, crisp ClearLogos, scroll-aware backdrop dimming, and silky 60fps D-pad navigation.</p>
+      </div>
+      <div class="card">
+        <h3>Borderless Media3 Player</h3>
+        <p>Open edge-to-edge controls, 1-click Skip Intro, visual Up Next episode cards, and slide-over Audio, Subtitle &amp; Source drawers.</p>
+      </div>
+      <div class="card">
+        <h3>30-Second Phone Setup</h3>
+        <p>Scan one QR code from your phone to connect services, type or speak searches, and sync across all your TVs.</p>
+      </div>
+    </section>
+
+    <section class="install">
+      <h2>Install on Fire TV or Android TV</h2>
+      <ol class="steps">
+        <li><span class="step-num">01</span><span>Install the <strong>Downloader</strong> app on your Fire TV or Android TV and enable <em>Install Unknown Apps</em>.</span></li>
+        <li><span class="step-num">02</span><span>Open Downloader and enter <code>https://ridhgrg-dev.github.io/playbare/</code> (or click Download PlayBare APK directly).</span></li>
+        <li><span class="step-num">03</span><span>Install the APK, launch <strong>PlayBare</strong>, and scan the QR code to finish setup in seconds.</span></li>
+        <li><span class="step-num">04</span><span>Get future versions effortlessly inside the app under <strong>Settings → Updates</strong>.</span></li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>PlayBare TV · All rights reserved</span>
+      <span>Public binary releases only</span>
+    </footer>
+  </div>
+</body>
+</html>
