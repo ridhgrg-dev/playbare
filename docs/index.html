@@ -322,6 +322,12 @@
       </div>
     </section>
 
+    <section class="panel" id="rollbackSection" style="display:none; margin-top:20px;">
+      <h2>Previous Stable Versions (Max 3)</h2>
+      <p style="margin:6px 0 14px; color:#94A3B8; font-size:13px;">Need to roll back? Download any of the last 3 stable builds below. On Fire TV, uninstall the newer version first (save a backup via Companion QR in Settings &rarr; Accounts) before installing an older APK.</p>
+      <div id="rollbackList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </section>
+
     <footer>
       <span>PlayBare &bull; Binary-only public distribution</span>
       <span><a href="https://github.com/ridhgrg-dev/playbare/releases">All Releases</a></span>
@@ -364,13 +370,40 @@
         }
       }
 
-      fetch('https://api.github.com/repos/ridhgrg-dev/playbare/releases/latest', {
+      fetch('https://api.github.com/repos/ridhgrg-dev/playbare/releases?per_page=10', {
         headers: { Accept: 'application/vnd.github+json' }
       })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (rel) {
-          if (rel && rel.tag_name) {
-            document.getElementById('releaseLabel').textContent = 'Latest ' + rel.tag_name;
+        .then(function (list) {
+          if (!Array.isArray(list) || !list.length) return;
+          var stable = list.filter(function (x) { return !x.draft && !x.prerelease; });
+          if (!stable.length) return;
+          var latest = stable[0];
+          if (latest && latest.tag_name) {
+            document.getElementById('releaseLabel').textContent = 'Latest ' + latest.tag_name;
+          }
+          var prev = stable.slice(1, 4);
+          var sec = document.getElementById('rollbackSection');
+          var box = document.getElementById('rollbackList');
+          if (prev.length && sec && box) {
+            sec.style.display = 'block';
+            box.innerHTML = prev.map(function (rel) {
+              var apk = (rel.assets || []).find(function (a) { return /\.apk$/i.test(a.name || ''); });
+              var arm = (rel.assets || []).find(function (a) { return /AppleSilicon\.dmg$/i.test(a.name || ''); });
+              var intel = (rel.assets || []).find(function (a) { return /Intel\.dmg$/i.test(a.name || ''); });
+              var links = [];
+              if (apk) links.push('<a class="copy-btn" style="text-decoration:none;" href="' + apk.browser_download_url + '">Fire TV APK</a>');
+              if (arm) links.push('<a class="copy-btn" style="text-decoration:none;" href="' + arm.browser_download_url + '">macOS Apple Silicon</a>');
+              if (intel) links.push('<a class="copy-btn" style="text-decoration:none;" href="' + intel.browser_download_url + '">macOS Intel</a>');
+              var note = (rel.body || '').split('\n').find(function (l) { return l.trim(); }) || 'Stable release';
+              return '<div class="code-row" style="justify-content:space-between; flex-wrap:wrap; gap:10px;">' +
+                '<div style="min-width:200px; flex:1;">' +
+                  '<strong style="color:#FFF;">' + rel.tag_name + '</strong>' +
+                  '<div style="color:#94A3B8; font-size:12px; margin-top:2px;">' + note.replace(/</g, '&lt;') + '</div>' +
+                '</div>' +
+                '<div style="display:flex; gap:8px; flex-wrap:wrap;">' + links.join('') + '</div>' +
+              '</div>';
+            }).join('');
           }
         })
         .catch(function () {});
