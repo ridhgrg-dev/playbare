@@ -43,10 +43,7 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 6px 20px rgba(255,46,84,0.34); }
-    .brand-word { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-    .brand-word span { color: var(--champagne); font-weight: 600; }
+    .brand-mark { display: block; width: clamp(40px, 6vw, 52px); height: auto; flex-shrink: 0; }
     .ver-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
@@ -77,7 +74,7 @@
 
     /* Download Grid */
     .dl-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
       gap: 18px; margin-bottom: 24px;
     }
     .dl-card {
@@ -151,7 +148,7 @@
 
     /* Guides */
     .guides {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
       gap: 18px; margin-top: 40px;
     }
     .panel {
@@ -205,28 +202,28 @@
 <body>
   <div class="container">
     <header>
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="navRim" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
-              <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.08"/>
-              <stop offset="100%" stop-color="#FF7849" stop-opacity="0.28"/>
-            </linearGradient>
-            <linearGradient id="navPrism" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FF2E54"/>
-              <stop offset="58%" stop-color="#FF7849"/>
-              <stop offset="100%" stop-color="#F7D9AA"/>
-            </linearGradient>
-          </defs>
-          <rect x="6" y="6" width="96" height="96" rx="26" fill="#121522" stroke="url(#navRim)" stroke-width="3"/>
-          <path d="M43 29 L43 66 L73.5 51.2 C77.5 49.4 77.5 44.6 73.5 42.8 Z" fill="url(#navPrism)"/>
-          <path d="M45 32 L70 44.5 C71.5 45.2 71.5 46.6 70 47.3 L45 44 Z" fill="#FFFFFF" fill-opacity="0.28"/>
-          <rect x="34" y="24" width="12" height="60" rx="5" fill="#FFFFFF"/>
-          <path d="M71 69 L72.6 73.4 L77 75 L72.6 76.6 L71 81 L69.4 76.6 L65 75 L69.4 73.4 Z" fill="#F5D6A7"/>
-        </svg>
-        <div class="brand-word">Play<span>Bare</span></div>
-      </div>
+      <svg class="brand-mark" role="img" aria-label="PlayBare" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+        <defs>
+          <linearGradient id="tile" x2="1" y2="1">
+            <stop stop-color="#272535"/>
+            <stop offset="1" stop-color="#0D0E17"/>
+          </linearGradient>
+          <linearGradient id="rim" x2="1" y2="1">
+            <stop stop-color="#65586D"/>
+            <stop offset="1" stop-color="#30283B"/>
+          </linearGradient>
+          <linearGradient id="ribbon" x1="29" y1="74" x2="70" y2="27" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FF4D70"/>
+            <stop offset=".55" stop-color="#FF8360"/>
+            <stop offset="1" stop-color="#FFD7A1"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="92" height="92" rx="23" fill="url(#tile)" stroke="url(#rim)" stroke-width="2"/>
+        <path fill="url(#ribbon)" fill-rule="evenodd"
+          d="M26 27C26 22 31 19 35.5 21.5L74 42.5C79 45.2 79 51.8 74 54.5L40 73C33.6 76.5 26 71.9 26 64.6ZM40 36.4V60.6L62.4 48.5Z"/>
+        <path fill="#FFE2BC"
+          d="M35.5 21.5L74 42.5C79 45.2 79 51.8 74 54.5L63.7 60.1C67.1 55.6 66.6 51 62.4 48.5L40 36.4L26 28.8V27C26 22 31 19 35.5 21.5Z"/>
+      </svg>
       <a class="ver-pill" id="releasePill" href="https://github.com/ridhgrg-dev/playbare/releases/latest">
         <span class="ver-dot"></span>
         <span id="releaseLabel">Latest Release</span>
@@ -358,7 +355,7 @@
     </section>
 
     <footer>
-      <span>PlayBare &bull; Binary-only public distribution</span>
+      <span>Binary-only public distribution</span>
       <span><a href="https://github.com/ridhgrg-dev/playbare/releases">All Releases</a></span>
     </footer>
   </div>
