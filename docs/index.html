@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PlayBare — Obsidian Cinema for Fire TV &amp; macOS</title>
   <meta name="description" content="PlayBare — Modern 4K HDR streaming app for Fire TV, Android TV, and macOS." />
-  <meta name="theme-color" content="#07090f" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <style>
     :root {
       --bg: #07090f;
@@ -132,6 +128,27 @@
     .dl-btn.secondary:hover { background: rgba(255, 255, 255, 0.14); }
     .dl-meta { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; }
 
+    /* Prominent Downloader Short Code */
+    .tv-code-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 14px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(255, 46, 84, 0.14), rgba(255, 120, 73, 0.10));
+      border: 1px solid rgba(255, 120, 73, 0.38);
+    }
+    .tv-code-meta { display: flex; flex-direction: column; gap: 2px; }
+    .tv-code-label { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--champagne); }
+    .tv-code-val {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 24px; font-weight: 800; letter-spacing: 0.12em; color: #ffffff;
+      line-height: 1.1;
+    }
+    .tv-code-big {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin: 12px 0; padding: 14px 16px; border-radius: 14px;
+      background: #0a0e17; border: 1px solid rgba(255, 120, 73, 0.42);
+    }
+    .tv-code-big .tv-code-val { font-size: 28px; color: var(--champagne); }
+
     /* Guides */
     .guides {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -234,6 +251,13 @@
             <p class="dl-desc">Native Kotlin + Compose + ExoPlayer 4K HDR app built for Fire Stick, Fire TV Cube, Shield &amp; Google TV.</p>
           </div>
           <div>
+            <div class="tv-code-box">
+              <div class="tv-code-meta">
+                <span class="tv-code-label">Downloader Code</span>
+                <span class="tv-code-val" id="cardDlCode">2150902</span>
+              </div>
+              <button class="copy-btn" data-copy="cardDlCode">Copy Code</button>
+            </div>
             <a class="dl-btn" href="https://github.com/ridhgrg-dev/playbare/releases/latest/download/playbare-tv.apk">
               Download APK
             </a>
@@ -279,16 +303,23 @@
       <div class="panel">
         <h2>Install on Fire TV / Android TV</h2>
         <ol class="steps">
-          <li><span class="step-num">1</span><span>Open the <strong>Downloader</strong> app on your Fire TV or Android TV.</span></li>
-          <li><span class="step-num">2</span><span>Enter this direct APK URL and select <strong>Go</strong> to download &amp; install:</span></li>
+          <li><span class="step-num">1</span><span>Open the <strong>Downloader</strong> app on your Fire TV, Google TV, Onn Box, or Android TV.</span></li>
+          <li><span class="step-num">2</span><span>Enter this <strong>7-digit Downloader Code</strong> and select <strong>Go</strong> to download &amp; install the latest version automatically:</span></li>
         </ol>
-        <div class="code-row">
-          <code id="apkUrl">https://github.com/ridhgrg-dev/playbare/releases/latest/download/playbare-tv.apk</code>
-          <button class="copy-btn" data-copy="apkUrl">Copy</button>
+        <div class="tv-code-big">
+          <div class="tv-code-meta">
+            <span class="tv-code-label">AFTVnews Downloader Short Code</span>
+            <span class="tv-code-val" id="guideDlCode">2150902</span>
+          </div>
+          <button class="copy-btn" data-copy="guideDlCode">Copy Code</button>
         </div>
-        <ol class="steps" style="margin-top:12px;">
-          <li><span class="step-num">3</span><span>Future updates can be installed directly inside <strong>Settings &rarr; Check for Updates</strong>.</span></li>
+        <ol class="steps">
+          <li><span class="step-num">3</span><span>Future updates (and rollbacks) install directly inside <strong>Settings &rarr; Updates</strong>.</span></li>
         </ol>
+        <div class="code-row" style="margin-top:14px;">
+          <code id="apkUrl">https://ridhgrg-dev.github.io/playbare/apk</code>
+          <button class="copy-btn" data-copy="apkUrl">Copy Short URL</button>
+        </div>
       </div>
 
       <div class="panel">
@@ -324,12 +355,6 @@
         <h3>Built-in MKV Remuxing</h3>
         <p>macOS app bundles native FFmpeg for instant MKV/EAC3/DTS playback, plus 1-click handoff to IINA or VLC.</p>
       </div>
-    </section>
-
-    <section class="panel" id="rollbackSection" style="display:none; margin-top:20px;">
-      <h2>Previous Stable Versions (Max 3)</h2>
-      <p style="margin:6px 0 14px; color:#94A3B8; font-size:13px;">Need to roll back? Download any of the last 3 stable builds below. On Fire TV, uninstall the newer version first (save a backup via Companion QR in Settings &rarr; Accounts) before installing an older APK.</p>
-      <div id="rollbackList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </section>
 
     <footer>
@@ -374,40 +399,13 @@
         }
       }
 
-      fetch('https://api.github.com/repos/ridhgrg-dev/playbare/releases?per_page=10', {
+      fetch('https://api.github.com/repos/ridhgrg-dev/playbare/releases/latest', {
         headers: { Accept: 'application/vnd.github+json' }
       })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (list) {
-          if (!Array.isArray(list) || !list.length) return;
-          var stable = list.filter(function (x) { return !x.draft && !x.prerelease; });
-          if (!stable.length) return;
-          var latest = stable[0];
-          if (latest && latest.tag_name) {
-            document.getElementById('releaseLabel').textContent = 'Latest ' + latest.tag_name;
-          }
-          var prev = stable.slice(1, 4);
-          var sec = document.getElementById('rollbackSection');
-          var box = document.getElementById('rollbackList');
-          if (prev.length && sec && box) {
-            sec.style.display = 'block';
-            box.innerHTML = prev.map(function (rel) {
-              var apk = (rel.assets || []).find(function (a) { return /\.apk$/i.test(a.name || ''); });
-              var arm = (rel.assets || []).find(function (a) { return /AppleSilicon\.dmg$/i.test(a.name || ''); });
-              var intel = (rel.assets || []).find(function (a) { return /Intel\.dmg$/i.test(a.name || ''); });
-              var links = [];
-              if (apk) links.push('<a class="copy-btn" style="text-decoration:none;" href="' + apk.browser_download_url + '">Fire TV APK</a>');
-              if (arm) links.push('<a class="copy-btn" style="text-decoration:none;" href="' + arm.browser_download_url + '">macOS Apple Silicon</a>');
-              if (intel) links.push('<a class="copy-btn" style="text-decoration:none;" href="' + intel.browser_download_url + '">macOS Intel</a>');
-              var note = (rel.body || '').split('\n').find(function (l) { return l.trim(); }) || 'Stable release';
-              return '<div class="code-row" style="justify-content:space-between; flex-wrap:wrap; gap:10px;">' +
-                '<div style="min-width:200px; flex:1;">' +
-                  '<strong style="color:#FFF;">' + rel.tag_name + '</strong>' +
-                  '<div style="color:#94A3B8; font-size:12px; margin-top:2px;">' + note.replace(/</g, '&lt;') + '</div>' +
-                '</div>' +
-                '<div style="display:flex; gap:8px; flex-wrap:wrap;">' + links.join('') + '</div>' +
-              '</div>';
-            }).join('');
+        .then(function (rel) {
+          if (rel && rel.tag_name) {
+            document.getElementById('releaseLabel').textContent = 'Latest ' + rel.tag_name;
           }
         })
         .catch(function () {});
